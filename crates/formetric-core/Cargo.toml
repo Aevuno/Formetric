@@ -1,0 +1,12 @@
+[package]
+name = "formetric-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Moteur métier de Formetric : formats, maillage, analyse, historique, rapports. Sans GUI, réutilisable en WebAssembly."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+chrono.workspace = true

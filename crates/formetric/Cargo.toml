@@ -1,0 +1,17 @@
+[package]
+name = "formetric"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Application de bureau Formetric — interface egui/eframe, 100 % Rust."
+
+[dependencies]
+formetric-core = { path = "../formetric-core" }
+eframe = "=0.28.1"
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+# Dialogues de fichiers natifs. Sous Windows : API Win32 via bindings Rust.
+# default-features = false évite GTK (C) sur Linux ; xdg-portal est l'alternative Rust.
+rfd = { version = "0.14", default-features = false, features = ["xdg-portal"] }
+dirs = "5"
