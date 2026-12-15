@@ -16,17 +16,31 @@
 
 ## Workspace Cargo
 
-Le workspace racine contient deux crates :
+Le workspace racine contient trois crates :
 
 | Crate | Cible | Responsabilités |
 |---|---|---|
 | `formetric-core` | bibliothèque Rust | formats, maillage, analyses, erreurs, unités, historique, paramètres, rapports et démos |
 | `formetric` | application binaire | cycle eframe, pages, thème, widgets, import asynchrone, viewport et interactions |
+| `xtask` | outil de livraison | validation des tags SemVer, création du ZIP portable x64 et calcul des sommes SHA-256 |
 
 Les versions communes sont définies par `[workspace.package]` et les
 dépendances partagées par `[workspace.dependencies]`. La version d’eframe est
 épinglée explicitement à `0.28.1` dans la crate graphique afin que les appels
 egui suivent une API vérifiée.
+
+La compilation de `formetric` appelle `crates/formetric/build.rs`. Le script
+réutilise le dessin vectoriel rasterisé de `src/logo.rs` pour générer
+`assets/formetric.ico` en sept tailles. Sous Windows, `winresource` ajoute
+l’icône et les métadonnées de version à l’exécutable PE. Le même logo RGBA est
+utilisé pour l’icône de la fenêtre eframe ; il n’y a donc pas deux sources de
+marque à synchroniser.
+
+Le packaging NSIS est déclaré dans `[package.metadata.packager]` de la crate
+`formetric`. `cargo-packager` 0.11.8 produit l’installateur sous
+`dist/installer/`. `xtask portable` exige un exécutable PE x64 réel avant de
+créer `dist/Formetric-Portable-x64.zip`. `xtask sums` échoue si l’installateur
+ou l’archive manque et calcule les deux empreintes SHA-256.
 
 ## Pipeline d’import
 

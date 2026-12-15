@@ -27,7 +27,16 @@ analyse, historique et exports.
 
 ## Démarrer
 
-### Windows 11
+### Windows 11 — installateur et version portable
+
+La Phase 1 prépare deux paquets Windows x64 : `Formetric-Setup-x64.exe` et
+`Formetric-Portable-x64.zip`. Ils apparaîtront dans les artefacts CI de la branche
+et dans les Releases lorsqu’une préversion sera publiée. **Aucune Release
+stable n’est publiée par cette phase.** Pour installer un paquet téléchargé,
+consulte [INSTALLATION.md](docs/INSTALLATION.md), qui décrit aussi les limites
+de la préversion et les sommes SHA-256.
+
+### Depuis les sources
 
 1. Installe Rust stable depuis [rustup.rs](https://rustup.rs).
 2. Clone le dépôt et ouvre un terminal dans son dossier.
@@ -44,16 +53,16 @@ La première compilation télécharge et compile les dépendances Rust, ce qui p
 prendre quelques minutes. Un pilote graphique Windows compatible OpenGL est
 nécessaire au backend eframe/glow.
 
-### Compiler l’exécutable
+### Construire les paquets
 
-Lance `compiler_windows.bat`, ou :
+Sur Windows x64 avec Rust stable et NSIS disponible (cargo-packager installe son
+outillage de packaging au besoin), lance `installer_windows.bat`. Il construit
+l’application, l’installateur NSIS, le ZIP portable et les sommes de contrôle.
+Les sorties vont dans `dist/` et ne sont pas suivies par Git.
 
-```powershell
-cargo build --release -p formetric
-```
-
-Le binaire est `target/release/formetric.exe`. Le script de compilation le copie
-dans `dist/Formetric.exe`.
+Pour compiler uniquement l’exécutable : `compiler_windows.bat`, ou
+`cargo build --release --locked -p formetric`. Le binaire est
+`target/release/formetric.exe`; le script le copie dans `dist/Formetric.exe`.
 
 ## Fonctionnalités
 
@@ -238,6 +247,10 @@ peut rendre une entrée impossible à rouvrir.
 - [Mesures, conventions numériques et maillages](docs/GEOMETRY.md)
 - [Détails des parseurs STL et STEP](docs/FORMATS.md)
 - [Tests et validation effectuée](docs/VALIDATION.md)
+- [Audit d’implémentation Phase 1](docs/AUDIT_PHASE1.md)
+- [Installer et utiliser les paquets](docs/INSTALLATION.md)
+- [Matrice de compatibilité des formats](docs/COMPATIBILITE.md)
+- [Processus de publication](docs/PUBLICATION.md)
 - [Contribuer au projet](CONTRIBUTING.md)
 - [Historique de la version](CHANGELOG.md)
 

@@ -6,13 +6,19 @@ Lance les contrôles suivants depuis la racine du dépôt :
 
 ```powershell
 cargo fmt --all -- --check
-cargo check --workspace
-cargo test --workspace
-cargo clippy --workspace --all-targets --all-features -- -D warnings
-cargo build --release -p formetric
+cargo check --workspace --locked
+cargo test --workspace --locked
+cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+cargo build --release --locked -p formetric
+cargo packager --release
+cargo run --locked -p xtask -- portable
+cargo run --locked -p xtask -- sums
 ```
 
-La CI Windows exécute ces mêmes étapes. Les tests sont répartis en :
+La CI Windows exécute ces mêmes contrôles et publie les trois artefacts de
+packaging comme un artefact GitHub Actions. Le script `installer_windows.bat`
+ajoute la vérification qu’il existe exactement un installateur NSIS avant de
+le renommer selon le contrat de livraison. Les tests sont répartis en :
 
 - tests unitaires core : STL, arguments STEP, unités, soudure, décimation,
   géométrie de démonstration ;

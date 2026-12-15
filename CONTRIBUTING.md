@@ -15,15 +15,15 @@ request avec les étapes de reproduction, la correction et les limites restant
 
 ```powershell
 cargo fmt --all
-cargo check --workspace
-cargo test --workspace
-cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo check --workspace --locked
+cargo test --workspace --locked
+cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 ```
 
 Pour tester le parcours graphique :
 
 ```powershell
-cargo run --release -p formetric
+cargo run --release --locked -p formetric
 ```
 
 Ajoute un test automatisé pour toute modification du parseur, des mesures, de
@@ -43,6 +43,29 @@ avec une note visible.
   change.
 - Ne commite pas `target/`, `dist/`, les logs locaux, les modèles utilisateurs
   ni les fichiers `.zip` générés.
+
+## Packaging Windows x64
+
+`installer_windows.bat` construit les trois livrables dans `dist/` :
+
+- `Formetric-Setup-x64.exe`, l’installateur NSIS construit par
+  cargo-packager 0.11.8 ;
+- `Formetric-Portable-x64.zip`, qui contient l’exécutable, la licence, le
+  journal et un fichier d’instructions ;
+- `SHA256SUMS.txt`, calculé à partir des deux artefacts obligatoires.
+
+Le portable refuse un exécutable qui n’est pas un binaire PE x64. La CI
+construit et publie ces trois fichiers comme artefacts à chaque push et pull
+request. `xtask check-tag <tag>` vérifie que le tag SemVer est valide, que son
+canal est pris en charge et que sa version de base correspond à celle du
+workspace.
+
+Les détails des parcours d’installation, de publication, des canaux et de la
+validation en VM sont dans [`docs/INSTALLATION.md`](docs/INSTALLATION.md) et
+[`docs/PUBLICATION.md`](docs/PUBLICATION.md). Le logo source se trouve dans
+`crates/formetric/src/logo.rs` ; `crates/formetric/build.rs` génère
+`assets/formetric.ico` et l’intègre à l’exécutable Windows avec les métadonnées
+PE.
 
 ## Pull requests
 

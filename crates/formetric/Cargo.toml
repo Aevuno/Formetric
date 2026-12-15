@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 description = "Application de bureau Formetric — interface egui/eframe, 100 % Rust."
+build = "build.rs"
 
 [dependencies]
 formetric-core = { path = "../formetric-core" }
@@ -15,3 +16,51 @@ chrono.workspace = true
 # default-features = false évite GTK (C) sur Linux ; xdg-portal est l'alternative Rust.
 rfd = { version = "0.14", default-features = false, features = ["xdg-portal"] }
 dirs = "5"
+
+[build-dependencies]
+ico = "0.3"
+winresource = "0.1"
+
+[package.metadata.packager]
+name = "formetric"
+product-name = "Formetric"
+version = "0.2.0"
+identifier = "com.aevuno.formetric"
+publisher = "Aevuno"
+description = "Analyse, inspection et mesure de modèles 3D (STL/STEP)."
+long-description = "Formetric est une application de bureau Windows pour importer, visualiser et mesurer des modèles 3D. Le moteur est écrit en Rust et chaque mesure est accompagnée de son niveau de fiabilité."
+homepage = "https://github.com/Aevuno/Formetric"
+category = "GraphicsAndDesign"
+copyright = "Copyright (c) 2026 Aevuno — Licence MIT"
+out-dir = "../../dist/installer"
+binaries-dir = "../../target/release"
+before-packaging-command = "cargo build --release --locked -p formetric"
+icons = ["../../assets/formetric.ico"]
+license-file = "../../LICENSE"
+resources = ["../../LICENSE", "../../CHANGELOG.md"]
+formats = ["nsis"]
+
+[[package.metadata.packager.binaries]]
+path = "formetric"
+main = true
+
+[[package.metadata.packager.file-associations]]
+extensions = ["stl"]
+name = "Formetric STL"
+description = "Maillage STL"
+
+[[package.metadata.packager.file-associations]]
+extensions = ["step", "stp"]
+name = "Formetric STEP"
+description = "Modèle CAO STEP"
+
+[package.metadata.packager.nsis]
+installer-mode = "currentUser"
+languages = ["French", "English"]
+display-language-selector = true
+installer-icon = "../../assets/formetric.ico"
+appdata-paths = ["$LOCALAPPDATA/$PRODUCTNAME"]
+compression = "lzma"
+
+[package.metadata.packager.windows]
+allow-downgrades = false
