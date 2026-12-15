@@ -29,10 +29,11 @@ analyse, historique et exports.
 
 ### Windows 11 — installateur et version portable
 
-La Phase 1 prépare deux paquets Windows x64 : `Formetric-Setup-x64.exe` et
-`Formetric-Portable-x64.zip`. Ils apparaîtront dans les artefacts CI de la branche
-et dans les Releases lorsqu’une préversion sera publiée. **Aucune Release
-stable n’est publiée par cette phase.** Pour installer un paquet téléchargé,
+La Phase 1 produit deux paquets Windows x64 : `Formetric-Setup-x64.exe` et
+`Formetric-Portable-x64.zip`. Les derniers artefacts sont téléchargeables dans
+l’exécution CI de la branche de Phase 1 ; ils seront joints à une Release après
+publication de la préversion. **Aucune Release stable n’est publiée par cette
+phase.** Pour installer un paquet téléchargé,
 consulte [INSTALLATION.md](docs/INSTALLATION.md), qui décrit aussi les limites
 de la préversion et les sommes SHA-256.
 
