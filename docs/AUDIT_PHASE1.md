@@ -18,6 +18,8 @@ traitée comme un plan à vérifier : les API de packaging et les artefacts ont
 - `xtask sums` a calculé SHA-256 pour l’installateur et le ZIP. Les sommes ont
   ensuite été recalculées indépendamment avec PowerShell.
 - Les commandes de formatage, compilation, tests et Clippy ont réussi.
+- La CI GitHub Windows x64 a terminé avec succès sur la branche de Phase 1 et
+  a téléversé les trois artefacts attendus.
 - Aucun tag de version ni aucune GitHub Release n’ont été publiés.
 
 ## Fichiers créés
@@ -85,8 +87,9 @@ livraison restent séparées de `formetric-core`.
   requis est absent.
 - **CI et publication :** CI a `contents: read`; le workflow Release a
   `contents: write` pour créer la Release seulement après les contrôles du même
-  job. Les deux fichiers YAML ont été analysés par PyYAML. Le workflow distant
-  n’a pas encore été exécuté ; son résultat réel sera disponible après push.
+  job. Les deux fichiers YAML ont été analysés par PyYAML. Le workflow CI a
+  terminé avec succès sur GitHub (run `49533060696`) et a publié l’artefact
+  `Formetric-windows-x64-cff4beb286e9a34fceee6e5c81c69f3bc3bc3b3e`.
 - **SemVer :** `v0.2.0-beta.1` et `v0.2.0-beta.2` sont acceptés par `xtask` ;
   `v0.2.1` est refusé car il diverge de la version workspace. Les tests
   unitaires rejettent aussi les canaux inconnus, les préversions mal formées
@@ -111,6 +114,7 @@ livraison restent séparées de `formetric-core`.
 | Analyse PyYAML des workflows + `git diff --check` | Syntaxe YAML et whitespace vérifiés ; Git signale seulement une normalisation LF/CRLF à venir sur plusieurs fichiers. |
 | `xtask check-tag v0.2.0-beta.1` / `v0.2.0-beta.2` | Réussis, canal `beta`. |
 | `xtask check-tag v0.2.1` | Échec attendu avec message de discordance `0.2.0`. |
+| CI GitHub `Windows x64 stable`, run `49533060696` | Réussi : formatage, check, tests, Clippy, build release, cargo-packager, installateur, ZIP, sommes SHA-256 et upload d’artefact. |
 
 La première tentative de packaging sans accès réseau a échoué pendant le
 téléchargement de NSIS (`DNS Failed`). Le lancement avec l’accès réseau autorisé
@@ -137,7 +141,7 @@ Le fichier `SHA256SUMS.txt` a été comparé aux résultats de
   n’a été exécuté dans une VM Windows propre.
 - Les paquets ne sont pas signés Authenticode ; aucun secret ou certificat de
   signature n’est configuré.
-- La CI GitHub n’a pas encore tourné sur la branche de travail. Le workflow
+- La CI GitHub a réussi et a conservé l’artefact pour 90 jours. Le workflow
   Release n’a pas été déclenché. Aucune préversion `0.2.0-beta.1` ni version
   stable n’a été publiée.
 - Le build local et l’installateur sont Windows x64 ; le portable rejette les
@@ -146,7 +150,8 @@ Le fichier `SHA256SUMS.txt` a été comparé aux résultats de
   B-rep. Les autres formats non listés dans la matrice ne sont pas pris en
   charge.
 
-Après le push de la branche, consulter le résultat CI et ses trois artefacts.
+Le résultat CI et ses trois artefacts sont consultables sur
+[GitHub Actions — CI Phase 1](https://github.com/Aevuno/Formetric/actions/runs/49533060696).
 Avant la première distribution, valider le parcours d’installation sur une VM,
 puis pousser `v0.2.0-beta.1` pour créer une préversion. La stable exige les
 critères de publication de [`PUBLICATION.md`](PUBLICATION.md).
